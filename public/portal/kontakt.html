@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt</title>
+    <link rel="icon" href="slike/logo.png">
+    <link rel="stylesheet" href="css/izgled.css">
+</head>
+<body>
+<article>
+<h2>Kontakt</h2><p>E-mail: <a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a></p><p>Telefon: <a href="tel:+38735258454">+387 35 258 454</a></p><form id="kontakt-forma"><label class="polje">Ime i prezime<input id="ime" required></label><label class="polje">E-mail<input id="email" type="email" required></label><label class="polje">Poruka<textarea id="poruka" rows="5" required></textarea></label><button type="submit">Pošalji poruku</button></form><p class="upute">Forma otvara program za slanje e-maila.</p><script>document.getElementById('kontakt-forma').onsubmit = function(e) { e.preventDefault(); const tekst = 'Ime: '+document.getElementById('ime').value+'\nE-mail: '+document.getElementById('email').value+'\n\n'+document.getElementById('poruka').value; window.location.href = 'mailto:info@ipi-akademija.ba?subject=Kontakt%20forma&body='+encodeURIComponent(tekst); };</script>
+</article>
+</body>
+</html>

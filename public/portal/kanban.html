@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="icon" href="slike/logo.png">
+    <link rel="stylesheet" href="css/izgled.css">
+</head>
+<body>
+<article>
+<h2>Kanban Board</h2><p class="upute">Dodaj zadatke i premještaj ih između kolona prema statusu.</p><div class="alati"><button id="dodaj">+ Novi zadatak</button></div><div class="kanban" id="kanban"><section class="kolona" data-status="0"><h3>Za uraditi</h3><div></div></section><section class="kolona" data-status="1"><h3>U toku</h3><div></div></section><section class="kolona" data-status="2"><h3>Završeno</h3><div></div></section></div><dialog id="zadatak-prozor"><form id="zadatak-forma"><h3>Novi zadatak</h3><label class="polje">Naziv<input id="naziv" required maxlength="100"></label><label class="polje">Opis<textarea id="opis" rows="3" maxlength="500"></textarea></label><label class="polje">Status<select id="status"><option value="0">Za uraditi</option><option value="1">U toku</option><option value="2">Završeno</option></select></label><div class="alati"><button>Sačuvaj</button><button type="button" id="otkazi" class="svijetlo">Poništi</button></div></form></dialog><script src="js/zajednicko.js"></script><script src="js/kanban.js"></script>
+</article>
+</body>
+</html>

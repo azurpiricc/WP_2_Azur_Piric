@@ -1,0 +1,33 @@
+import { Component, OnInit, Type, inject } from '@angular/core';
+import { NgComponentOutlet } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { WorkspaceService } from './workspace.service';
+import { modules, funModules, themes } from './models';
+import { HabitComponent,SleepComponent,StudyComponent,FitnessComponent,TasksComponent,MealComponent,MoodComponent,CalendarComponent,FinanceComponent,GratitudeComponent,ReflectionComponent,WaterComponent } from './trackers';
+import { BingoComponent,QuizComponent,WhiteboardComponent,VisionComponent,KanbanComponent } from './fun';
+import { StatsComponent } from './stats.component';
+@Component({selector:'app-root',standalone:true,imports:[FormsModule,NgComponentOutlet,StatsComponent],template:`
+@if(view==='login'){
+<div class="login-page" [attr.data-theme]="theme"><header><a href="portal/index.html">← IPI Akademija</a><span>Web programiranje · Projekat 2</span></header><main class="login-card"><img src="portal/slike/logo.png" alt="IPI Akademija"><h1>Personal Life Dashboard</h1><p>Prijava ili registracija korisnika</p><div class="actions"><button [class.secondary]="register" (click)="register=false">Login</button><button [class.secondary]="!register" (click)="register=true">Register</button></div>
+@if(!s.configured){<p class="notice">Firebase nije konfigurisan. Dostupan je lokalni demo, koji nije zamjena za stvarni korisnički račun.</p>}
+<form (ngSubmit)="submit()">@if(register){<label>Ime<input name="name" [(ngModel)]="name" required maxlength="80"></label>}<label>E-mail<input type="email" name="email" [(ngModel)]="email" required></label><label>Lozinka<input type="password" name="password" [(ngModel)]="password" [attr.autocomplete]="register?'new-password':'current-password'" required minlength="6"></label>@if(register){<label>Tema<select name="theme" [(ngModel)]="theme">@for(t of themes;track t.id){<option [value]="t.id">{{t.label}}</option>}</select></label>}<button [disabled]="busy||!s.configured">{{busy?'Učitavanje...':register?'Registruj se':'Prijavi se'}}</button></form>
+@if(error){<p class="notice" role="alert">{{error}}</p>}@if(success){<p role="status">{{success}}</p><a href="?view=dashboard" target="_blank" rel="noopener">Otvori dashboard</a>}<hr><a class="demo-link" href="?view=dashboard&demo=1" target="_blank" rel="noopener">Otvori lokalni demo u novom tabu</a><p class="muted">Demo podaci ostaju u ovom pregledniku. Ne unosi osjetljive podatke.</p></main></div>
+} @else if(view==='dashboard'){
+<div class="dashboard" [attr.data-theme]="s.profile().theme">
+@if(!s.ready()){<main class="content"><h1>Učitavanje podataka...</h1></main>}
+@else if(!s.signedIn()){<main class="content"><h1>Potrebna je prijava</h1><p role="alert">{{s.error()}}</p><a href="?view=login">Login/Register</a></main>}
+@else {<header class="topbar"><div class="brand"><img src="portal/slike/logo.png" alt="IPI"><div><strong>Personal Life Dashboard</strong><small>IPI Akademija Tuzla</small></div></div><div class="actions"><label>Tema <select [ngModel]="s.profile().theme" (ngModelChange)="s.setTheme($event)">@for(t of themes;track t.id){<option [value]="t.id">{{t.label}}</option>}</select></label><button class="secondary" (click)="s.logout()">Odjava</button></div></header>
+<nav class="tabs"><button [class.active]="page==='home'" (click)="page='home'">Dashboard</button><button [class.active]="page==='fun'" (click)="page='fun'">Student Fun Zone</button><button [class.active]="page==='stats'" (click)="page='stats'">Statistika</button><a href="portal/index.html">IPI stranica</a></nav>
+<main class="content"><div class="intro"><div><small>{{s.demo()?'LOKALNI DEMO':'FIREBASE RAČUN'}}</small><h1>Zdravo, {{s.profile().name}}!</h1><p>Organizuj obaveze, navike i vrijeme za učenje.</p></div><button (click)="print()">Snimi kao PDF</button></div>@if(s.pending()){<p class="muted" role="status">Spremanje podataka u Firebase...</p>}@if(s.error()){<p class="notice" role="alert">{{s.error()}}</p>}
+@if(page==='home'){<h2>Odaberi module</h2><div class="catalog">@for(m of catalog;track m.id){<button class="module-card" [class.selected]="s.profile().selected.includes(m.id)" [attr.aria-pressed]="s.profile().selected.includes(m.id)" (click)="s.toggle(m.id)"><strong>{{m.title}}</strong><small>{{s.profile().selected.includes(m.id)?'✓ Uključen':' + Dodaj na dashboard'}}</small></button>}</div><h2>Moji moduli</h2>@if(!s.profile().selected.length){<p>Odaberi barem jedan modul.</p>}<div class="module-grid">@for(id of s.profile().selected;track id){<ng-container *ngComponentOutlet="components[id]"></ng-container>}</div>}
+@if(page==='fun'){<h2>Student Fun Zone</h2><div class="actions">@for(m of funModules;track m.id){<button [class.secondary]="activeFun!==m.id" (click)="activeFun=m.id">{{m.title}}</button>}</div><ng-container *ngComponentOutlet="components[activeFun]"></ng-container>}
+@if(page==='stats'){<app-stats></app-stats>}</main><footer>IPI Akademija · Projekat 2 | {{s.demo()?'Demo spremanje: localStorage':'Baza: Cloud Firestore'}}</footer>}
+</div>}
+`})
+export class AppComponent implements OnInit {
+  s=inject(WorkspaceService);view=new URLSearchParams(location.search).get('view')||'portal';page='home';activeFun='bingo';register=false;name='';email='';password='';theme='blue';error='';success='';busy=false;themes=themes;funModules=funModules;catalog=[...modules,...funModules];
+  components:Record<string,Type<unknown>>={habit:HabitComponent,sleep:SleepComponent,study:StudyComponent,fitness:FitnessComponent,tasks:TasksComponent,meal:MealComponent,mood:MoodComponent,calendar:CalendarComponent,finance:FinanceComponent,gratitude:GratitudeComponent,reflection:ReflectionComponent,water:WaterComponent,bingo:BingoComponent,quiz:QuizComponent,whiteboard:WhiteboardComponent,vision:VisionComponent,kanban:KanbanComponent};
+  ngOnInit(){if(this.view==='dashboard')void this.s.load(new URLSearchParams(location.search).get('demo')==='1');else if(this.view!=='login')location.replace('portal/index.html');}
+  async submit(){this.error='';this.success='';if(this.busy||!this.s.configured||!this.email.trim()||this.password.length<6||(this.register&&!this.name.trim()))return;this.busy=true;const tab=window.open('about:blank','_blank');if(tab){tab.opener=null;tab.document.body.textContent='Prijava u toku...';}try{await this.s.login(this.email.trim(),this.password,this.register,this.name.trim(),this.theme);this.password='';this.success='Prijava je uspješna.';if(tab)tab.location.href=new URL('?view=dashboard',location.href).href;}catch(e){tab?.close();this.error=e instanceof Error?e.message:String(e);}finally{this.busy=false;}}
+  print(){window.print();}
+}

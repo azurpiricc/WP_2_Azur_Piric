@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPI Akademija - Kursevi</title>
+    <link rel="icon" href="slike/logo.png">
+    <link rel="stylesheet" href="css/izgled.css">
+</head>
+<body class="okvir">
+    <div class="stranica">
+        <header>
+            <a class="zaglavlje" href="pocetna.html" target="sadrzaj">
+                <img src="slike/logo.png" alt="IPI Akademija">
+                <div><h1>Internacionalna poslovno-informaciona akademija Tuzla</h1>
+                <p>Visoka škola za savremeno poslovanje, informacione tehnologije i tržišne komunikacije</p></div>
+            </a>
+            <nav aria-label="Glavni meni">
+                <ul class="navigacija">
+                    <li><a href="pocetna.html" target="sadrzaj">O kursevima</a></li>
+                    <li><a href="popis.html" target="sadrzaj">Popis kurseva</a></li>
+                    <li><a href="raspored.html" target="sadrzaj">Raspored kurseva</a></li>
+                    <li class="podmeni"><button id="meni" type="button" aria-expanded="false">Student Fun Zone ▾</button>
+                        <ul id="fun-menu" hidden>
+                            <li><a href="bingo.html" target="sadrzaj">Bingo</a></li>
+                            <li><a href="kviz.html" target="sadrzaj">Kviz</a></li>
+                            <li><a href="whiteboard.html" target="sadrzaj">Interaktivni Whiteboard</a></li>
+                            <li><a href="visualboard.html" target="sadrzaj">Visual Board</a></li>
+                            <li><a href="kanban.html" target="sadrzaj">Kanban Board</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="kontakt.html" target="sadrzaj">Kontakt</a></li>
+                    <li><a href="../?view=login" target="_self">Login/Register</a></li>
+                </ul>
+            </nav>
+        </header>
+        <iframe name="sadrzaj" id="sadrzaj" src="pocetna.html" title="Sadržaj stranice"></iframe>
+        <footer>© Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    </div>
+    <script src="js/meni.js"></script>
+</body>
+</html>

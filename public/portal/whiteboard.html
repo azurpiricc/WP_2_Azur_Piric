@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktivni Whiteboard</title>
+    <link rel="icon" href="slike/logo.png">
+    <link rel="stylesheet" href="css/izgled.css">
+</head>
+<body>
+<article>
+<h2>Interaktivni Whiteboard</h2><p class="upute">Crtaj mišem ili dodirom, odaberi boju i debljinu linije.</p><div class="alati"><label for="boja">Boja</label><input type="color" id="boja" value="#254d89"><label for="debljina">Debljina</label><input type="range" id="debljina" min="1" max="25" value="4"><button id="gumica" class="svijetlo">Gumica</button><button id="nazad" class="svijetlo">Poništi potez</button><button id="obrisi" class="svijetlo">Očisti tablu</button><button id="slika" class="svijetlo">Preuzmi PNG</button></div><canvas id="platno" width="1000" height="400" aria-label="Tabla za crtanje"></canvas><p class="upute bez-stampe">Za slanje crteža preuzmi PNG ili PDF i priloži ga ručno u e-mail.</p><script src="js/zajednicko.js"></script><script src="js/whiteboard.js"></script>
+</article>
+</body>
+</html>
