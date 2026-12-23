@@ -74,8 +74,4 @@ Službene upute: https://firebase.google.com/docs/web/setup i https://firebase.g
 
 Angular Forms (`ngModel`) povezuje inpute i TypeScript, `@for` prikazuje nizove podataka, a `@if` uslovno prikazuje sadržaj. `NgComponentOutlet` dinamički učitava odabranu komponentu. Angular servis koristi signale za dijeljenje stanja. Whiteboard ima ograničenje broja tačaka/poteza radi veličine dokumenata u Firestoreu. Dugotrajna upotreba s vrlo velikim brojem zapisa zahtijevala bi paginaciju i drugačiji model podataka.
 
-## 5. Testiranje, GitHub i predaja
 
-Pogledaj `PROVJERA.md`. Testove označi tek kada ih stvarno izvršiš. PDF izvještaj dopuni vlastitim screenshotovima, stvarnim rezultatima testiranja i linkom. Projekat 2 nosi 30 bodova, rok naveden u dostavljenom PDF-u (07.01.2026.) je prošao; potvrdi aktuelni rok i pravila pomoći s profesoricom.
-
-Koristi postojeći repozitorij s vježbama ili zaseban repozitorij Projekta 2 uz očuvanje stvarne historije. Ne postavljaj ZIP ili `node_modules`. Prvi commit predstavlja stvarnu početnu verziju, a svaku stvarnu doradu (konfiguracija Firebase, izmjene tema, popravke nakon testiranja, dokumentacija) spremi u zaseban commit. Ne izmišljaj raniju historiju. Dodijeli pristup profesorima prema projektnom zadatku. Pošalji PDF izvještaj od 3–5 stranica i GitHub link sa subjectom `WP_2_ime_prezime`.
